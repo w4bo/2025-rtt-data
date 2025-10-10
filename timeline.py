@@ -181,14 +181,18 @@ def plot_papers():
                 # color = color_map.get(row["Topic"], "gray")
                 color = color_map.get(row["PubType"], "gray")
                 x = row["year"]
-                plt.scatter(x, y, marker=marker, color=color, s=120 if row.get("PubType") != "Patent" else 240, edgecolor="black", zorder=3)
+                plt.scatter(x, y, marker=marker, color=color, s=120 if row.get("PubType") != "Patent" else 280, edgecolor="black", zorder=3)
+                if "AWARD" in row.get("title", "").upper() or row.get("PubType", "").lower() == "patent":
+                    text_color = "red"
+                else:
+                    text_color = "black"
                 if row["PubType"] == "Journal":
                     text = wrap_text(f"[{row.get('Acronym','')} {row.get('Rank','')}] " + row["title"])
                 elif row["PubType"] == "Conference":
                     text = wrap_text(f"[{row.get('Acronym','')}] " + row["title"])
                 else:
                     text = wrap_text("[Patent] " + row["title"])
-                plt.text(x, y + 0.05, text, rotation=0, ha="right", fontsize=8, zorder=4, fontweight="bold" if row.get("Selected") == "x" else "normal")
+                plt.text(x, y + 0.05, text, rotation=0, ha="right", fontsize=8, zorder=4, color=text_color, fontweight="bold" if row.get("Selected") == "x" else "normal")
             y += 0.3
         chart_setup()
         plot_df(contracts_df, "tab:blue", y_delta=0, bar_height=bar_height)
